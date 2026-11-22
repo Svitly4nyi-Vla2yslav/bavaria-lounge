@@ -27,7 +27,7 @@ test('returns profile, posts and stories without exposing the token', async () =
     const payload = path.endsWith('/media')
       ? { data: [{ id: 'p1', media_type: 'IMAGE', like_count: 42, comments_count: 7, media_url: 'https://cdn.test/post.jpg', permalink: 'https://www.instagram.com/p/test/' }] }
       : path.endsWith('/stories')
-        ? { data: [{ id: 's1', media_type: 'IMAGE', media_url: 'https://cdn.test/story.jpg' }] }
+        ? { data: [{ id: 's1', media_type: 'VIDEO', media_url: 'https://cdn.test/story.mp4', thumbnail_url: 'https://cdn.test/story.jpg', timestamp: '2026-11-22T12:00:00+0000' }] }
         : { id: '123', username: 'bavaria_cocktail_lounge' };
     return new Response(JSON.stringify(payload), { status: 200 });
   };
@@ -40,6 +40,8 @@ test('returns profile, posts and stories without exposing the token', async () =
     assert.equal(body.posts[0].like_count, 42);
     assert.equal(body.posts[0].comments_count, 7);
     assert.equal(body.stories.length, 1);
+    assert.equal(body.stories[0].media_type, 'VIDEO');
+    assert.equal(body.stories[0].media_url, 'https://cdn.test/story.mp4');
     assert.equal(body.storiesAvailable, true);
     assert.doesNotMatch(response.body, /server-only-secret/);
   } finally {

@@ -69,6 +69,9 @@ Object.assign(copy.ku,{"menuLead": "Kokteyl, vexwarin, nargîle û xwarinên siv
 Object.assign(copy.de,{instagramLabel:'LIVE FROM INSTAGRAM',instagramTitle:'Bavaria Moments.',instagramTitle2:'Direkt aus der Lounge.',instagramLead:'Aktuelle Stories, Reels und Posts von Bavaria — automatisch synchronisiert.',instagramFollow:'Auf Instagram folgen',instagramStories:'AKTUELLE STORIES',instagramFallbackTitle:'Instagram wird verbunden',instagramFallbackText:'Bis dahin findest du alle aktuellen Momente direkt auf unserem Profil.',instagramPosts:'aktuelle Beiträge',instagramOpen:'Beitrag auf Instagram öffnen'});
 Object.assign(copy.en,{instagramLabel:'LIVE FROM INSTAGRAM',instagramTitle:'Bavaria moments.',instagramTitle2:'Straight from the lounge.',instagramLead:'Current stories, reels and posts from Bavaria — synced automatically.',instagramFollow:'Follow on Instagram',instagramStories:'CURRENT STORIES',instagramFallbackTitle:'Instagram is being connected',instagramFallbackText:'Until then, find every current moment directly on our profile.',instagramPosts:'recent posts',instagramOpen:'Open post on Instagram'});
 Object.assign(copy.uk,{instagramLabel:'НАЖИВО З INSTAGRAM',instagramTitle:'Миті Bavaria.',instagramTitle2:'Просто з лаунжу.',instagramLead:'Актуальні історії, Reels і дописи Bavaria — синхронізуються автоматично.',instagramFollow:'Підписатися в Instagram',instagramStories:'АКТУАЛЬНІ ІСТОРІЇ',instagramFallbackTitle:'Instagram підключається',instagramFallbackText:'Поки що всі актуальні миті можна побачити безпосередньо в нашому профілі.',instagramPosts:'актуальних дописів',instagramOpen:'Відкрити допис в Instagram'});
+Object.assign(copy.de,{instagramStoryOpen:'Story öffnen',instagramStoryViewer:'Instagram Story',instagramStoryPrevious:'Vorherige Story',instagramStoryNext:'Nächste Story',instagramStoryClose:'Story schließen',instagramStoryPlay:'Video mit Ton abspielen',instagramStoryUnavailable:'Diese Story kann gerade nicht geladen werden.',instagramStorySound:'Ton ist eingeschaltet'});
+Object.assign(copy.en,{instagramStoryOpen:'Open story',instagramStoryViewer:'Instagram story',instagramStoryPrevious:'Previous story',instagramStoryNext:'Next story',instagramStoryClose:'Close story',instagramStoryPlay:'Play video with sound',instagramStoryUnavailable:'This story cannot be loaded right now.',instagramStorySound:'Sound is on'});
+Object.assign(copy.uk,{instagramStoryOpen:'Відкрити історію',instagramStoryViewer:'Історія Instagram',instagramStoryPrevious:'Попередня історія',instagramStoryNext:'Наступна історія',instagramStoryClose:'Закрити історію',instagramStoryPlay:'Запустити відео зі звуком',instagramStoryUnavailable:'Зараз цю історію неможливо завантажити.',instagramStorySound:'Звук увімкнено'});
 
 Object.assign(copy.de,{instagramLoadMore:'Weitere 3 Beiträge anzeigen',instagramReadMore:'Mehr lesen',instagramReadLess:'Weniger anzeigen',instagramLikes:'Gefällt mir',instagramComments:'Kommentare',instagramReel:'REEL',instagramCarousel:'KARUSSELL',instagramPhoto:'BEITRAG'});
 Object.assign(copy.en,{instagramLoadMore:'Show 3 more posts',instagramReadMore:'Read more',instagramReadLess:'Show less',instagramLikes:'Likes',instagramComments:'Comments',instagramReel:'REEL',instagramCarousel:'CAROUSEL',instagramPhoto:'POST'});
@@ -203,6 +206,166 @@ let instagramVisibleCount = 3;
 let instagramPosts = [];
 let instagramAccount = 'bavaria_cocktail_lounge';
 let instagramMoreButton = null;
+let instagramStories = [];
+let instagramStoryIndex = -1;
+let instagramStoryDialog = null;
+let instagramStoryTimer = 0;
+let instagramStoryTrigger = null;
+
+function stopInstagramStoryMedia() {
+  clearTimeout(instagramStoryTimer);
+  instagramStoryTimer = 0;
+  const video = instagramStoryDialog?.querySelector('.instagram-story-video');
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+}
+
+function instagramStoryProgress(value) {
+  if (!instagramStoryDialog) return;
+  const bars = Array.from(instagramStoryDialog.querySelectorAll('.instagram-story-progress-bar'));
+  bars.forEach((bar, index) => {
+    const fill = bar.firstElementChild;
+    fill.style.width = index < instagramStoryIndex ? '100%' : index > instagramStoryIndex ? '0%' : `${Math.max(0, Math.min(100, value))}%`;
+  });
+}
+
+function closeInstagramStory() {
+  if (instagramStoryDialog?.open) instagramStoryDialog.close();
+}
+
+function showInstagramStory(index) {
+  if (!instagramStories.length || !instagramStoryDialog) return;
+  stopInstagramStoryMedia();
+  instagramStoryIndex = (index + instagramStories.length) % instagramStories.length;
+  const story = instagramStories[instagramStoryIndex];
+  const image = instagramStoryDialog.querySelector('.instagram-story-image');
+  const video = instagramStoryDialog.querySelector('.instagram-story-video');
+  const retry = instagramStoryDialog.querySelector('.instagram-story-play');
+  const fallback = instagramStoryDialog.querySelector('.instagram-story-unavailable');
+  const date = instagramStoryDialog.querySelector('.instagram-story-date');
+  const previous = instagramStoryDialog.querySelector('.instagram-story-previous');
+  const next = instagramStoryDialog.querySelector('.instagram-story-next');
+  const isVideo = String(story.media_type || '').toUpperCase() === 'VIDEO';
+  const mediaUrl = safeUrl(story.media_url, true);
+  const previewUrl = instagramImage(story);
+  image.hidden = true;
+  video.hidden = true;
+  retry.hidden = true;
+  fallback.hidden = true;
+  previous.hidden = instagramStories.length < 2;
+  next.hidden = instagramStories.length < 2;
+  instagramStoryDialog.querySelector('.instagram-story-account').textContent = '@' + instagramAccount;
+  instagramStoryDialog.querySelector('.instagram-story-sound').title = t('instagramStorySound');
+  instagramStoryDialog.querySelector('.instagram-story-close').setAttribute('aria-label', t('instagramStoryClose'));
+  previous.setAttribute('aria-label', t('instagramStoryPrevious'));
+  next.setAttribute('aria-label', t('instagramStoryNext'));
+  retry.textContent = t('instagramStoryPlay');
+  fallback.textContent = t('instagramStoryUnavailable');
+  const posted = new Date(story.timestamp);
+  date.textContent = Number.isFinite(posted.getTime()) ? new Intl.DateTimeFormat(
+    language === 'de' ? 'de-DE' : language === 'uk' ? 'uk-UA' : 'en-US',
+    { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }
+  ).format(posted) : '';
+
+  const progress = instagramStoryDialog.querySelector('.instagram-story-progress');
+  progress.replaceChildren(...instagramStories.map(() => {
+    const bar = document.createElement('span');
+    bar.className = 'instagram-story-progress-bar';
+    bar.append(document.createElement('i'));
+    return bar;
+  }));
+  instagramStoryProgress(0);
+
+  if (isVideo && mediaUrl) {
+    video.hidden = false;
+    video.poster = previewUrl || '';
+    video.src = mediaUrl;
+    video.muted = false;
+    video.volume = 1;
+    video.currentTime = 0;
+    const play = () => {
+      retry.hidden = true;
+      video.play().catch(() => { retry.hidden = false; });
+    };
+    retry.onclick = play;
+    video.ontimeupdate = () => {
+      if (Number.isFinite(video.duration) && video.duration > 0) instagramStoryProgress(video.currentTime / video.duration * 100);
+    };
+    video.onended = () => showInstagramStory(instagramStoryIndex + 1);
+    video.onerror = () => { video.hidden = true; retry.hidden = true; fallback.hidden = false; };
+    play();
+  } else if (previewUrl) {
+    image.hidden = false;
+    image.src = previewUrl;
+    image.alt = `${t('instagramStoryViewer')} ${instagramStoryIndex + 1}`;
+    image.onerror = () => { image.hidden = true; fallback.hidden = false; };
+    const activeIndex = instagramStoryIndex;
+    const started = performance.now();
+    const duration = 7000;
+    const tick = now => {
+      if (!instagramStoryDialog?.open || instagramStoryIndex !== activeIndex) return;
+      const elapsed = now - started;
+      instagramStoryProgress(elapsed / duration * 100);
+      if (elapsed < duration) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    instagramStoryTimer = setTimeout(() => showInstagramStory(instagramStoryIndex + 1), duration);
+  } else fallback.hidden = false;
+}
+
+function ensureInstagramStoryViewer() {
+  if (instagramStoryDialog) return instagramStoryDialog;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'instagram-story-viewer';
+  dialog.setAttribute('aria-label', t('instagramStoryViewer'));
+  dialog.innerHTML = `
+    <div class="instagram-story-shell">
+      <div class="instagram-story-progress" aria-hidden="true"></div>
+      <header class="instagram-story-viewer-header">
+        <span class="instagram-story-avatar"><img src="${asset('bavaria-royal-crest.webp')}" alt=""></span>
+        <span><strong class="instagram-story-account"></strong><small class="instagram-story-date"></small></span>
+        <span class="instagram-story-sound" aria-hidden="true">◖))</span>
+        <button type="button" class="instagram-story-close">×</button>
+      </header>
+      <div class="instagram-story-stage">
+        <img class="instagram-story-image" alt="" hidden>
+        <video class="instagram-story-video" playsinline controls preload="metadata" hidden></video>
+        <p class="instagram-story-unavailable" hidden></p>
+        <button type="button" class="instagram-story-play" hidden></button>
+        <button type="button" class="instagram-story-nav instagram-story-previous">‹</button>
+        <button type="button" class="instagram-story-nav instagram-story-next">›</button>
+      </div>
+    </div>`;
+  document.body.append(dialog);
+  instagramStoryDialog = dialog;
+  dialog.querySelector('.instagram-story-close').addEventListener('click', closeInstagramStory);
+  dialog.querySelector('.instagram-story-previous').addEventListener('click', () => showInstagramStory(instagramStoryIndex - 1));
+  dialog.querySelector('.instagram-story-next').addEventListener('click', () => showInstagramStory(instagramStoryIndex + 1));
+  dialog.addEventListener('click', event => { if (event.target === dialog) closeInstagramStory(); });
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showInstagramStory(instagramStoryIndex - 1);
+    if (event.key === 'ArrowRight') showInstagramStory(instagramStoryIndex + 1);
+  });
+  dialog.addEventListener('close', () => {
+    stopInstagramStoryMedia();
+    unlockPageScroll();
+    instagramStoryTrigger?.focus({ preventScroll: true });
+    instagramStoryTrigger = null;
+    instagramStoryIndex = -1;
+  });
+  return dialog;
+}
+
+function openInstagramStory(index, trigger) {
+  const dialog = ensureInstagramStoryViewer();
+  instagramStoryTrigger = trigger;
+  lockPageScroll();
+  if (!dialog.open && typeof dialog.showModal === 'function') dialog.showModal();
+  showInstagramStory(index);
+}
 
 function instagramStat(number, label, symbol) {
   if (!Number.isFinite(number) || number < 0) return null;
@@ -326,6 +489,7 @@ function renderInstagram(feed) {
     .filter(item => instagramImage(item) && safeUrl(item.permalink));
   const stories = (Array.isArray(feed.stories) ? feed.stories : [])
     .filter(item => instagramImage(item));
+  instagramStories = stories;
   grid.replaceChildren();
   grid.classList.remove('is-loading');
   grid.setAttribute('aria-busy', 'false');
@@ -375,17 +539,14 @@ function renderInstagram(feed) {
   storiesRow.replaceChildren();
   if (stories.length) {
     stories.forEach((story, index) => {
-      const storyUrl = safeUrl(story.permalink);
-      const item = document.createElement(storyUrl ? 'a' : 'span');
+      const item = document.createElement('button');
+      item.type = 'button';
       item.className = 'instagram-story';
-      if (storyUrl) {
-        item.href = storyUrl;
-        item.target = '_blank';
-        item.rel = 'noopener noreferrer';
-      }
+      item.setAttribute('aria-label', `${t('instagramStoryOpen')} ${index + 1}`);
+      item.addEventListener('click', () => openInstagramStory(index, item));
       const image = document.createElement('img');
       image.src = instagramImage(story);
-      image.alt = 'Instagram story ' + (index + 1);
+      image.alt = '';
       image.loading = 'lazy';
       item.append(image);
       storiesRow.append(item);
@@ -468,6 +629,7 @@ applyLanguage(language);
 function startOptionalMedia(){refreshInstagram();refreshSocial();}
 function stopOptionalMedia(){
  const grid=$('#instagram-grid'),fallback=$('#instagram-fallback');
+ closeInstagramStory();instagramStories=[];
  $('#instagram-profile').hidden=true;$('#instagram-stories').hidden=true;grid.replaceChildren();grid.hidden=true;grid.classList.remove('is-loading');grid.setAttribute('aria-busy','false');fallback.hidden=false;
  if(liveFeed){activeGallery=gallery;liveFeed=false;renderGallery();}
 }
