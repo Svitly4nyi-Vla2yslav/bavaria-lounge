@@ -25,6 +25,12 @@ Use the token created by BotFather and the numeric private-chat ID. Do not commi
 
 `netlify.toml` publishes the current static root and loads functions from `netlify/functions`. Production needs no running computer, terminal, open port, or separate Node server—Netlify supplies the HTTPS endpoint.
 
+## Instagram feed and stories
+
+The public feed is loaded through `/.netlify/functions/instagram-feed` only after the visitor accepts the **Externe Medien** consent category. Posts are shown three at a time; active stories open in a first-party full-screen viewer and videos play with audio. An empty stories list is valid because the Meta API returns stories only while they are active.
+
+Instagram credentials stay in Netlify Function environment variables and never enter frontend code. The function retries posts without engagement fields when Meta does not grant those metrics, while the avatar endpoint falls back to the local Bavaria crest if the remote profile image is unavailable. See [`docs/instagram-feed-setup.uk.md`](docs/instagram-feed-setup.uk.md) for environment variables, local testing, production diagnostics and checks.
+
 ## Local verification
 
 The current drinks, shisha and snacks menu is maintained in `assets/menu.js`,
