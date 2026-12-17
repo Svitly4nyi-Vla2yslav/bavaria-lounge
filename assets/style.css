@@ -482,3 +482,59 @@ body.is-arabic .section-label{direction:rtl;justify-content:flex-start}body.is-a
   .instagram-story-nav{width:42px;height:64px;background:transparent}.instagram-story-previous{left:0}.instagram-story-next{right:0}
 }
 @media(prefers-reduced-motion:reduce){.instagram-story,.instagram-story-progress-bar i{transition:none}}
+
+.vs-studio-credit {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  color: #d1c7b4;
+}
+
+.vs-studio-credit > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.vs-studio-credit > a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.vs-studio-credit > a:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.vs-studio-credit img {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+.vs-studio-credit strong {
+  display: block;
+  color: #e7ca86;
+  font-weight: 600;
+}
+
+.footer > .vs-studio-credit,
+.legal-footer > .vs-studio-credit {
+  grid-column: 1 / -1;
+  flex: 0 0 100%;
+}

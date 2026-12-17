@@ -30,6 +30,9 @@ assets = {
     file.relative_to(root / 'assets').as_posix(): 'data:image/webp;base64,' + base64.b64encode(file.read_bytes()).decode()
     for file in (root / 'assets').rglob('*.webp')
 }
+credit_logo = root / 'assets/vs-web-studio-logo.png'
+assets[credit_logo.name] = 'data:image/png;base64,' + base64.b64encode(credit_logo.read_bytes()).decode()
+
 html = re.sub(r'  <link rel="preload"[^>]+>\n', '', html)
 html = html.replace('{{reservation.apiBase}}', html_module.escape(reservation_api_base, quote=True))
 html = re.sub(r'  <link rel="stylesheet" href="{{assets.base}}/style\.css(?:\?[^"]*)?">', lambda _: '<style>' + css + '</style>', html)
