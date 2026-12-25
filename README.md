@@ -43,13 +43,14 @@ Both `pages/index.html` (source template) and the generated root `index.html`
 load the catalog before `assets/app.js`. Running the build keeps both versions
 consistent and retains the events section.
 
+Edit `pages/index.html`, not the generated root `index.html`. From the repository root, run `python build-preview.py` to regenerate the root page. The script also writes an offline HTML preview and a source ZIP to `../deliverables/`. Review the source ZIP before sharing it; the export does not apply Git ignore rules.
+
 Unit tests do not contact Telegram:
 
 ```powershell
 node --test checks/reservation-function.test.mjs
 node checks/booking.test.cjs
 node checks/motion.test.cjs
-python build-preview.py
 ```
 
 To exercise the complete form locally, install the Netlify CLI or run `npx netlify-cli dev`, then open the local URL printed by Netlify. Put secrets only in an ignored local `.env` or use `netlify env:set`; never place them in `.env.example`.
