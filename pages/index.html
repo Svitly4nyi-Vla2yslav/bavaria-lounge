@@ -57,11 +57,11 @@
   </script>
   <link rel="preload" as="image" href="{{assets.base}}/hero-mobile.webp" media="(max-width: 600px)">
   <link rel="preload" as="image" href="{{assets.base}}/hero.webp" media="(min-width: 601px)">
-  <link rel="stylesheet" href="{{assets.base}}/style.css?v=20261122-story-viewer">
+  <link rel="stylesheet" href="{{assets.base}}/style.css?v=20261230-silvester">
   <script src="{{assets.base}}/motion.js" defer></script>
   <script src="{{assets.base}}/booking.js" defer></script>
   <script src="{{assets.base}}/menu.js?v=20261030-menu" defer></script>
-  <script src="{{assets.base}}/app.js?v=20261122-story-viewer" defer></script>
+  <script src="{{assets.base}}/app.js?v=20261230-silvester" defer></script>
   <script src="{{assets.base}}/consent.js?v=20261115" defer></script>
   <meta name="bavaria-reservation-api" content="{{reservation.apiBase}}">
 </head>
@@ -113,10 +113,47 @@
       </div>
     </section>
 
+    <section class="events-section section" id="events">
+      <div class="wrap">
+        <p class="section-label">01 <span></span> <span data-i18n="eventsLabel">WHAT'S ON AT BAVARIA</span></p>
+        <div class="section-heading events-heading">
+          <h2><span data-i18n="eventsCurrentTitle">Aktuell im Bavaria.</span><br><em class="gold-text" data-i18n="eventsCurrentTitle2">News aus der Lounge.</em></h2>
+          <div><p class="section-lead" data-i18n="eventsCurrentLead">Öffnungszeiten, Hinweise und Neuigkeiten auf einen Blick.</p><p class="muted" data-i18n="eventsCurrentCopy">Aktuelle Ankündigungen veröffentlichen wir hier und auf unserem offiziellen Instagram-Profil.</p></div>
+        </div>
+        <p class="muted"><a class="gold-link" href="/veranstaltungen.html">Event-News, Feiertage & Themenabende im Überblick →</a></p>
+        <div class="events-grid events-grid-current">
+          <article class="event-feature event-silvester glass" data-event-expires="2027-01-02T00:00:00+01:00">
+            <figure class="event-feature-media">
+              <button class="event-poster-button" type="button" data-poster="{{assets.base}}/events/silvester-2026.webp" data-caption-key="eventNewYear" aria-label="Silvesterplakat vollständig öffnen">
+                <img src="{{assets.base}}/events/silvester-2026.webp" alt="Silvesterfeier im Bavaria am 31.12.2026 ab 11:30 Uhr bis Open End" width="1122" height="1402" loading="lazy" decoding="async">
+                <span class="event-zoom-hint"><span aria-hidden="true">＋</span><span data-i18n="eventOpenPoster">Plakat öffnen</span></span>
+              </button>
+            </figure>
+            <div class="event-feature-copy">
+              <time class="event-kicker" datetime="2026-12-31T11:30:00+01:00">31.12.2026</time>
+              <h3 data-i18n="eventNewYear">Silvesterfeier zum Jahreswechsel</h3>
+              <p data-i18n="eventNewYearCopy">Wir haben für euch geöffnet! Feiert gemeinsam mit uns den Jahreswechsel im Bavaria.</p>
+              <ul class="event-facts">
+                <li data-i18n="eventNewYearTime">Donnerstag, ab 11:30 Uhr bis Open End</li>
+                <li data-i18n="eventNewYearMusic">Alle Musikrichtungen. Wähle deine Musik selbst!</li>
+              </ul>
+              <div class="event-actions"><a class="button gold-button" href="#booking" data-i18n="reserve">Tisch anfragen</a><a class="gold-link" href="tel:+491749073926">0174 9073926</a></div>
+            </div>
+          </article>
+          <div class="event-side-grid">
+            <article class="event-story glass">
+              <figure><button class="event-poster-button" type="button" data-poster="{{assets.base}}/events/opening-hours.webp" data-caption-key="eventHours" aria-label="Öffnungszeiten-Afisha vollständig öffnen"><img src="{{assets.base}}/events/opening-hours.webp" alt="Bavaria Shisha Bar aktuelle Öffnungszeiten" loading="lazy" width="1200" height="2186"><span class="event-zoom-hint"><span aria-hidden="true">＋</span><span data-i18n="eventOpenPoster">Afisha öffnen</span></span></button><span class="event-story-tag">LOUNGE NEWS</span></figure>
+              <div><span class="small-label" data-i18n="eventNews">AKTUELL IM BAVARIA</span><h3 data-i18n="eventHours">Öffnungszeiten & News</h3><p data-i18n="eventHoursCopy">Aktuelle Hinweise aus der Lounge und spontane Updates findest du hier und auf Instagram.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="brand-ribbon" aria-hidden="true"><span>STAY A LITTLE LONGER</span><i>✦</i><span>SIP. SMOKE. REPEAT.</span><i>✦</i><span>THE BAVARIA FEELING</span><i>✦</i><span>GOOD NIGHTS. GREAT COMPANY.</span></div>
 
     <section class="section wrap experience" id="experience">
-      <p class="section-label">01 <span></span> <span data-i18n="experienceLabel">THE BAVARIA EXPERIENCE</span></p>
+      <p class="section-label">02 <span></span> <span data-i18n="experienceLabel">THE BAVARIA EXPERIENCE</span></p>
       <div class="section-heading"><h2><span data-i18n="exp1">Nicht einfach ausgehen.</span><br><em class="gold-text" data-i18n="exp2">Ankommen.</em></h2><div><p class="section-lead" data-i18n="expLead">Ein guter Drink. Deine Lieblingsmenschen. Und kein Grund, schon zu gehen.</p><p class="muted" data-i18n="expCopy">Bavaria Lounge ist eine Shisha Bar, ein Café und eine Cocktail Lounge im Zentrum von Hildesheim. Am Angoulêmeplatz 3 erwarten dich Wasserpfeife und Shisha, Cocktails und Mocktails, alkoholfreie Getränke, Kaffee, Milchshakes und Eiscreme. Entspanne bei Musik, triff Freunde oder plane deinen besonderen Abend.</p></div></div>
       <div class="experience-grid"><figure class="lounge-photo image-frame"><img src="{{assets.base}}/lounge.webp" alt="Innenbereich der Bavaria Lounge mit roten Sesseln und stimmungsvoller Beleuchtung" loading="lazy" width="680" height="510"><figcaption><span>THE LOUNGE</span><span>HILDESHEIM ↗</span></figcaption></figure><div class="experience-stack"><article class="glass feature"><span class="feature-icon">✧</span><div><h3 data-i18n="feature1">Dein Geschmack. Dein Ritual.</h3><p data-i18n="feature1Copy">Von fruchtig-frisch bis klassisch-intensiv. Entdecke deine nächste Lieblingssession.</p></div><span class="feature-number">01</span></article><article class="glass feature"><span class="feature-icon">♧</span><div><h3 data-i18n="feature2">Ein Glas voller Charakter.</h3><p data-i18n="feature2Copy">Cocktail-Klassiker, kräftige Shortdrinks und alkoholfreie Highlights.</p></div><span class="feature-number">02</span></article><article class="glass feature"><span class="feature-icon">♫</span><div><h3 data-i18n="feature3">Der Sound deines Abends.</h3><p data-i18n="feature3Copy">Deine Runde, deine Stimmung. Musikwünsche stimmen wir persönlich mit dir ab.</p></div><span class="feature-number">03</span></article></div></div>
     </section>
@@ -128,25 +165,6 @@
         <article class="glass"><span class="small-label">DEUTSCH</span><h3>Shisha Bar & Cocktail Lounge in Hildesheim</h3><p>Du suchst eine <strong>Shisha Bar in Hildesheim</strong>, eine gemütliche <strong>Shisha Lounge</strong>, eine <strong>Cocktailbar</strong> oder ein Café für <strong>Kaffee, Milchshakes und Eis</strong>? Bei uns findest du <strong>Wasserpfeife</strong>, Cocktails und Mocktails, alkoholfreie Getränke, <strong>Eiscreme</strong>, Musik und eine Lounge zum Entspannen — für Date Night, Freunde treffen oder Geburtstag feiern.</p></article>
         <article class="glass"><span class="small-label">ENGLISH</span><h3>Hookah, cocktails & chill lounge</h3><p>Looking for a <strong>shisha bar near you</strong>, a <strong>hookah bar in Hildesheim</strong>, a stylish <strong>cocktail lounge</strong> or a relaxed place for <strong>cocktails and mocktails</strong>? Enjoy <strong>alcohol-free drinks</strong>, <strong>ice cream</strong>, <strong>late-night drinks</strong>, music, a <strong>chill lounge</strong>, date nights, birthdays and evenings with friends.</p></article>
         <article class="glass"><span class="small-label">УКРАЇНСЬКА</span><h3>Кальян, коктейлі та відпочинок</h3><p>Шукаєте <strong>кальян у Хільдесгаймі</strong>, <strong>кальян-бар поруч</strong>, затишний <strong>лаунж для відпочинку</strong> або місце, де є <strong>коктейлі й моктейлі</strong>? У Bavaria є <strong>безалкогольні коктейлі</strong>, <strong>морозиво</strong>, музика, <strong>вечір із друзями</strong>, побачення, святкування дня народження та відпочинок до закриття.</p></article>
-      </div>
-    </section>
-
-    <section class="events-section section" id="events">
-      <div class="wrap">
-        <p class="section-label">02 <span></span> <span data-i18n="eventsLabel">WHAT'S ON AT BAVARIA</span></p>
-        <div class="section-heading events-heading">
-          <h2><span data-i18n="eventsCurrentTitle">Aktuell im Bavaria.</span><br><em class="gold-text" data-i18n="eventsCurrentTitle2">News aus der Lounge.</em></h2>
-          <div><p class="section-lead" data-i18n="eventsCurrentLead">Öffnungszeiten, Hinweise und Neuigkeiten auf einen Blick.</p><p class="muted" data-i18n="eventsCurrentCopy">Aktuelle Ankündigungen veröffentlichen wir hier und auf unserem offiziellen Instagram-Profil.</p></div>
-        </div>
-        <p class="muted"><a class="gold-link" href="/veranstaltungen.html">Event-News, Feiertage & Themenabende im Überblick →</a></p>
-        <div class="events-grid events-grid-current">
-          <div class="event-side-grid">
-            <article class="event-story glass">
-              <figure><button class="event-poster-button" type="button" data-poster="{{assets.base}}/events/opening-hours.webp" data-caption-key="eventHours" aria-label="Öffnungszeiten-Afisha vollständig öffnen"><img src="{{assets.base}}/events/opening-hours.webp" alt="Bavaria Shisha Bar aktuelle Öffnungszeiten" loading="lazy" width="1200" height="2186"><span class="event-zoom-hint"><span aria-hidden="true">＋</span><span data-i18n="eventOpenPoster">Afisha öffnen</span></span></button><span class="event-story-tag">LOUNGE NEWS</span></figure>
-              <div><span class="small-label" data-i18n="eventNews">AKTUELL IM BAVARIA</span><h3 data-i18n="eventHours">Öffnungszeiten & News</h3><p data-i18n="eventHoursCopy">Aktuelle Hinweise aus der Lounge und spontane Updates findest du hier und auf Instagram.</p></div>
-            </article>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -182,5 +200,6 @@
   <noscript><p style="padding:2rem;background:#292318;color:#fff">JavaScript ist für Sprachwechsel, die Karte und die Anfrage-Vorbereitung erforderlich. / Enable JavaScript for the menu, language switch and enquiry builder.</p></noscript>
 </body>
 </html>
+
 
 

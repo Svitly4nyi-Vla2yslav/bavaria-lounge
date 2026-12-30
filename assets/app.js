@@ -5,7 +5,7 @@ const copy={
 };
 const menu=window.BAVARIA_MENU;
 copy.uk={"skip": "До вмісту", "skipIntro": "Пропустити заставку", "navExperience": "Лаунж", "navMenu": "Меню", "navOccasions": "Ваше свято", "navGallery": "Галерея", "reserve": "Запит на столик", "hero1": "Ця ніч.", "hero2": "Твоя історія.", "heroLead": "Вишукані напої. Кальян із характером. Золоті миті. Місце, де вечір стає спогадом.", "heroCta": "Спланувати вечір", "exploreMenu": "Переглянути меню", "hoursShort": "Щодня з 11:30 · До останнього гостя", "scroll": "ВІДКРИВАЙ ↓", "experienceLabel": "АТМОСФЕРА BAVARIA", "exp1": "Більше ніж відпочинок.", "exp2": "Відчуй себе своїм.", "expLead": "Улюблений напій. Близькі люди. Вечір, який хочеться продовжити.", "expCopy": "Bavaria Lounge — кальян-бар і лаунж у Хільдесгаймі: кальян, коктейлі та моктейлі, безалкогольні напої й морозиво. Відпочинь під музику, зустрінься з друзями або відсвяткуй день народження.", "feature1": "Твій смак. Твій ритуал.", "feature1Copy": "Від свіжих фруктових поєднань до насиченої класики. Знайди свій улюблений смак.", "feature2": "Напій із характером.", "feature2Copy": "Класичні коктейлі, міцні напої та яскраві безалкогольні поєднання.", "feature3": "Музика твого вечора.", "feature3Copy": "Твоя компанія, твій настрій. Музичні побажання узгодимо особисто.", "menuLabel": "ВИШУКАНИЙ СМАК. ВЕЛИКИЙ ВИБІР.", "menuTitle": "Одне меню.", "menuTitle2": "Безліч можливостей.", "menuLead": "Обери напій, щоб побачити приклад його подачі. Меню та ціни демонстраційні.", "spirits": "Міцні напої", "zero": "Без алкоголю", "menuCollection": "ОБРАНО ДЛЯ ТВОГО ВЕЧОРА",  "occasionLabel": "ДЛЯ ОСОБЛИВИХ МОМЕНТІВ", "occasion1": "Ваше свято.", "occasion2": "Наш улюблений вечір.", "occasionLead": "Деякі моменти заслуговують на більше, ніж листування в чаті. Сплануйте особливий вечір із нами.", "birthday": "Дні народження", "birthdayCopy": "Ваш день. Ваші люди. Напої, кальян і привід відсвяткувати разом.", "bachelor": "Дівич-вечір і парубоцька вечірка", "bachelorCopy": "Розпочніть особливий вечір перед весіллям у Bavaria.", "private": "Приватні свята", "privateCopy": "Річниця, зустріч друзів чи вечір команди. Побажання й можливості узгодимо особисто.", "music": "Музичні побажання", "musicCopy": "У кожного вечора свій саундтрек. Розкажіть, яка музика створить ваш настрій.", "planNow": "Надіслати запит", "galleryLabel": "ПОГЛЯД УСЕРЕДИНУ", "gallery1": "Менше слів.", "gallery2": "Більше вражень.", "socialCopy": "Миті з життя лаунжу. Ще більше фото й актуальних дописів — в Instagram.", "liveSocial": "Нові дописи з підключеного Instagram.", "bookLabel": "ТВІЙ НАСТУПНИЙ ЧУДОВИЙ ВЕЧІР", "book1": "Один столик.", "book2": "Твоя історія.", "bookCopy": "Побачення, велика компанія чи особливий привід — сплануйте свій вечір у Bavaria.", "bookNote": "Столик вважається зарезервованим лише після особистого підтвердження командою Bavaria.", "name": "Ваше ім’я", "contact": "Телефон або email", "date": "Дата", "time": "Час", "guests": "Гостей", "occasion": "Привід", "evening": "Чудовий вечір", "message": "Ваші побажання", "formPrivacy": "Онлайн-запити незабаром будуть доступні. Поки сплануйте свій вечір тут.", "prepareRequest": "Запит на столик", "requestReady": "Запит підготовлено.", "copy": "Копіювати текст", "copied": "Скопійовано", "copyFallback": "Скопіюйте текст вручну.", "openInstagram": "Відкрити Instagram ↗", "findUs": "ЯК НАС ЗНАЙТИ", "contact1": "У серці Хільдесгайма.", "contact2": "У центрі подій.", "directions": "Прокласти маршрут", "addressLabel": "НАША АДРЕСА", "hoursLabel": "ЧЕКАЄМО НА ВАС", "hours": "Понеділок – неділя\nЗ 11:30 · До останнього гостя", "backTop": "НАГОРУ ↑", "draftNote": "Демонстраційне меню · Контакти, остаточне меню та обов’язкові відомості мають бути підтверджені власником закладу.", "galleryPause": "Призупинити галерею", "galleryPlay": "Запустити галерею", "previous": "Назад", "next": "Далі", "close": "Закрити", "effects": "Ефекти диму", "openNav": "Відкрити меню", "closeNav": "Закрити меню", "contactSoon": "Контакт незабаром", "party": "Для компанії", "previewImage": "Ілюстрація подачі", "bookingUnavailable": "Онлайн-запити незабаром будуть доступні. Зараз зв’яжіться з нами через Instagram або телефоном.", "cocktailsTab": "Коктейлі"};
-Object.assign(copy.de,{navEvents:'Events',eventsLabel:"WHAT'S ON AT BAVARIA",eventsTitle:'Heute neu.',eventsTitle2:'Demnächst bei uns.',eventsLead:'Nächte, über die man noch am nächsten Morgen spricht.',eventsCopy:'Partys, Karaoke und aktuelle News aus der Lounge — hier siehst du, was im Bavaria als Nächstes passiert.',eventFeatured:'FEATURED EVENT',eventHalloween:'Halloween Karaoke Party',eventHalloweenCopy:'Eine Nacht zwischen goldener Lounge-Atmosphäre und Halloween-Vibes: Karaoke, Cocktails, Shisha und Musik aus verschiedenen Kulturen.',eventMusic:'Ukrainisch · Arabisch · Türkisch · Balkan · Kurdisch',eventTable:'Tisch anfragen',eventInstagram:'Auf Instagram ansehen',eventMultilingual:'FÜR UNSERE COMMUNITY',eventUkrainian:'Афіша українською',eventUkrainianCopy:'Уся інформація про вечірку — також українською мовою.',eventNews:'AKTUELL IM BAVARIA',eventHours:'Öffnungszeiten & News',eventHoursCopy:'Aktuelle Hinweise aus der Lounge und spontane Updates findest du hier und auf Instagram.',eventOpenPoster:'Afisha öffnen'});
+Object.assign(copy.de,{navEvents:'Events',eventsLabel:"WHAT'S ON AT BAVARIA",eventsTitle:'Heute neu.',eventsTitle2:'Demnächst bei uns.',eventsLead:'Nächte, über die man noch am nächsten Morgen spricht.',eventsCopy:'Partys, Karaoke und aktuelle News aus der Lounge — hier siehst du, was im Bavaria als Nächstes passiert.',eventFeatured:'FEATURED EVENT',eventHalloween:'Halloween Karaoke Party',eventHalloweenCopy:'Eine Nacht zwischen goldener Lounge-Atmosphäre und Halloween-Vibes: Karaoke, Cocktails, Shisha und Musik aus verschiedenen Kulturen.',eventMusic:'Ukrainisch · Arabisch · Türkisch · Balkan · Kurdisch',eventTable:'Tisch anfragen',eventInstagram:'Auf Instagram ansehen',eventMultilingual:'FÜR UNSERE COMMUNITY',eventUkrainian:'Афіша українською',eventUkrainianCopy:'Уся інформація про вечірку — також українською мовою.',eventNews:'AKTUELL IM BAVARIA',eventHours:'Öffnungszeiten & News',eventHoursCopy:'Aktuelle Hinweise aus der Lounge und spontane Updates findest du hier und auf Instagram.',eventOpenPoster:'Plakat öffnen'});
 Object.assign(copy.en,{navEvents:'Events',eventsLabel:"WHAT'S ON AT BAVARIA",eventsTitle:'Fresh tonight.',eventsTitle2:'Coming up next.',eventsLead:'Nights worth talking about the morning after.',eventsCopy:'Parties, karaoke and the latest lounge news — discover what is happening next at Bavaria.',eventFeatured:'FEATURED EVENT',eventHalloween:'Halloween Karaoke Party',eventHalloweenCopy:'A night of golden lounge atmosphere and Halloween energy: karaoke, cocktails, shisha and music from different cultures.',eventMusic:'Ukrainian · Arabic · Turkish · Balkan · Kurdish',eventTable:'Request a table',eventInstagram:'View on Instagram',eventMultilingual:'FOR OUR COMMUNITY',eventUkrainian:'Poster in Ukrainian',eventUkrainianCopy:'All the party details are also available in Ukrainian.',eventNews:'LATEST FROM BAVARIA',eventHours:'Opening hours & news',eventHoursCopy:'Find current lounge notices and spontaneous updates here and on Instagram.',eventOpenPoster:'Open poster'});
 Object.assign(copy.uk,{navEvents:'Події',eventsLabel:'ЩО НОВОГО В BAVARIA',eventsTitle:'Новини сьогодні.',eventsTitle2:'Незабаром у нас.',eventsLead:'Вечори, про які згадують і наступного ранку.',eventsCopy:'Вечірки, караоке та свіжі новини лаунжу — дізнавайтеся, що незабаром відбудеться в Bavaria.',eventFeatured:'ГОЛОВНА ПОДІЯ',eventHalloween:'Halloween Karaoke Party',eventHalloweenCopy:'Ніч золотої атмосфери та Halloween-настрою: караоке, коктейлі, кальян і музика різних культур.',eventMusic:'Українська · Арабська · Турецька · Балканська · Курдська',eventTable:'Запит на столик',eventInstagram:'Переглянути в Instagram',eventMultilingual:'ДЛЯ НАШОЇ СПІЛЬНОТИ',eventUkrainian:'Афіша українською',eventUkrainianCopy:'Уся інформація про вечірку — також українською мовою.',eventNews:'АКТУАЛЬНО В BAVARIA',eventHours:'Графік роботи та новини',eventHoursCopy:'Актуальні оголошення й спонтанні оновлення шукайте тут та в Instagram.',eventOpenPoster:'Відкрити афішу'});
 copy.de.cocktailsTab="Cocktails";copy.en.cocktailsTab="Cocktails";
@@ -66,9 +66,9 @@ Object.assign(copy.ru,{"menuLead": "Коктейли, напитки, калья
 Object.assign(copy.sr,{"menuLead": "Otkrijte koktele, pića, šišu i grickalice iz aktuelnog menija.", "menuDownload": "Preuzmi meni PDF", "demoMenu": "Za sastojke i alergene pitajte osoblje. Slike su primeri serviranja."});
 Object.assign(copy.ar,{"menuLead": "اكتشف الكوكتيلات والمشروبات والشيشة والوجبات الخفيفة من قائمتنا الحالية.", "menuDownload": "تحميل القائمة PDF", "demoMenu": "اسأل الفريق عن المكونات ومسببات الحساسية. الصور أمثلة للتقديم."});
 Object.assign(copy.ku,{"menuLead": "Kokteyl, vexwarin, nargîle û xwarinên sivik ên menûya me bibîne.", "menuDownload": "Menûyê wek PDF daxîne", "demoMenu": "Ji bo pêkhate û alerjenan ji tîmê bipirse. Wêne mînakên pêşkêşkirinê ne."});
-Object.assign(copy.de,{instagramLabel:'LIVE FROM INSTAGRAM',instagramTitle:'Bavaria Moments.',instagramTitle2:'Direkt aus der Lounge.',instagramLead:'Aktuelle Stories, Reels und Posts von Bavaria — automatisch synchronisiert.',instagramFollow:'Auf Instagram folgen',instagramStories:'AKTUELLE STORIES',instagramFallbackTitle:'Instagram wird verbunden',instagramFallbackText:'Bis dahin findest du alle aktuellen Momente direkt auf unserem Profil.',instagramPosts:'aktuelle Beiträge',instagramOpen:'Beitrag auf Instagram öffnen'});
-Object.assign(copy.en,{instagramLabel:'LIVE FROM INSTAGRAM',instagramTitle:'Bavaria moments.',instagramTitle2:'Straight from the lounge.',instagramLead:'Current stories, reels and posts from Bavaria — synced automatically.',instagramFollow:'Follow on Instagram',instagramStories:'CURRENT STORIES',instagramFallbackTitle:'Instagram is being connected',instagramFallbackText:'Until then, find every current moment directly on our profile.',instagramPosts:'recent posts',instagramOpen:'Open post on Instagram'});
-Object.assign(copy.uk,{instagramLabel:'НАЖИВО З INSTAGRAM',instagramTitle:'Миті Bavaria.',instagramTitle2:'Просто з лаунжу.',instagramLead:'Актуальні історії, Reels і дописи Bavaria — синхронізуються автоматично.',instagramFollow:'Підписатися в Instagram',instagramStories:'АКТУАЛЬНІ ІСТОРІЇ',instagramFallbackTitle:'Instagram підключається',instagramFallbackText:'Поки що всі актуальні миті можна побачити безпосередньо в нашому профілі.',instagramPosts:'актуальних дописів',instagramOpen:'Відкрити допис в Instagram'});
+Object.assign(copy.de,{instagramLabel:'LIVE FROM INSTAGRAM',instagramTitle:'Bavaria Moments.',instagramTitle2:'Direkt aus der Lounge.',instagramLead:'Aktuelle Stories, Reels und Posts von Bavaria — automatisch synchronisiert.',instagramFollow:'Auf Instagram folgen',instagramStories:'AKTUELLE STORIES',instagramFallbackTitle:'Instagram wird verbunden',instagramFallbackText:'Bis dahin findest du alle aktuellen Momente direkt auf unserem Profil.',instagramPosts:'Beiträge',instagramOpen:'Beitrag auf Instagram öffnen'});
+Object.assign(copy.en,{instagramLabel:'LIVE FROM INSTAGRAM',instagramTitle:'Bavaria moments.',instagramTitle2:'Straight from the lounge.',instagramLead:'Current stories, reels and posts from Bavaria — synced automatically.',instagramFollow:'Follow on Instagram',instagramStories:'CURRENT STORIES',instagramFallbackTitle:'Instagram is being connected',instagramFallbackText:'Until then, find every current moment directly on our profile.',instagramPosts:'posts',instagramOpen:'Open post on Instagram'});
+Object.assign(copy.uk,{instagramLabel:'НАЖИВО З INSTAGRAM',instagramTitle:'Миті Bavaria.',instagramTitle2:'Просто з лаунжу.',instagramLead:'Актуальні історії, Reels і дописи Bavaria — синхронізуються автоматично.',instagramFollow:'Підписатися в Instagram',instagramStories:'АКТУАЛЬНІ ІСТОРІЇ',instagramFallbackTitle:'Instagram підключається',instagramFallbackText:'Поки що всі актуальні миті можна побачити безпосередньо в нашому профілі.',instagramPosts:'дописів',instagramOpen:'Відкрити допис в Instagram'});
 Object.assign(copy.de,{instagramStoryOpen:'Story öffnen',instagramStoryViewer:'Instagram Story',instagramStoryPrevious:'Vorherige Story',instagramStoryNext:'Nächste Story',instagramStoryClose:'Story schließen',instagramStoryPlay:'Video mit Ton abspielen',instagramStoryUnavailable:'Diese Story kann gerade nicht geladen werden.',instagramStorySound:'Ton ist eingeschaltet'});
 Object.assign(copy.en,{instagramStoryOpen:'Open story',instagramStoryViewer:'Instagram story',instagramStoryPrevious:'Previous story',instagramStoryNext:'Next story',instagramStoryClose:'Close story',instagramStoryPlay:'Play video with sound',instagramStoryUnavailable:'This story cannot be loaded right now.',instagramStorySound:'Sound is on'});
 Object.assign(copy.uk,{instagramStoryOpen:'Відкрити історію',instagramStoryViewer:'Історія Instagram',instagramStoryPrevious:'Попередня історія',instagramStoryNext:'Наступна історія',instagramStoryClose:'Закрити історію',instagramStoryPlay:'Запустити відео зі звуком',instagramStoryUnavailable:'Зараз цю історію неможливо завантажити.',instagramStorySound:'Звук увімкнено'});
@@ -76,6 +76,14 @@ Object.assign(copy.uk,{instagramStoryOpen:'Відкрити історію',inst
 Object.assign(copy.de,{instagramLoadMore:'Weitere 3 Beiträge anzeigen',instagramReadMore:'Mehr lesen',instagramReadLess:'Weniger anzeigen',instagramLikes:'Gefällt mir',instagramComments:'Kommentare',instagramReel:'REEL',instagramCarousel:'KARUSSELL',instagramPhoto:'BEITRAG'});
 Object.assign(copy.en,{instagramLoadMore:'Show 3 more posts',instagramReadMore:'Read more',instagramReadLess:'Show less',instagramLikes:'Likes',instagramComments:'Comments',instagramReel:'REEL',instagramCarousel:'CAROUSEL',instagramPhoto:'POST'});
 Object.assign(copy.uk,{instagramLoadMore:'Показати ще 3 публікації',instagramReadMore:'Читати далі',instagramReadLess:'Згорнути',instagramLikes:'Вподобання',instagramComments:'Коментарі',instagramReel:'REELS',instagramCarousel:'КАРУСЕЛЬ',instagramPhoto:'ДОПИС'});
+Object.assign(copy.de,{"eventNewYear": "Silvesterfeier zum Jahreswechsel", "eventNewYearCopy": "Wir haben für euch geöffnet! Feiert gemeinsam mit uns den Jahreswechsel im Bavaria.", "eventNewYearTime": "Donnerstag, ab 11:30 Uhr bis Open End", "eventNewYearMusic": "Alle Musikrichtungen. Wähle deine Musik selbst!"});
+Object.assign(copy.en,{"eventNewYear": "New Year’s Eve celebration", "eventNewYearCopy": "We’re open! Join us at Bavaria to celebrate the New Year together.", "eventNewYearTime": "Thursday, from 11:30 until late (open end)", "eventNewYearMusic": "All music genres. Choose your own music!"});
+Object.assign(copy.uk,{"eventNewYear": "Святкування Нового року", "eventNewYearCopy": "Ми відкриті для вас! Святкуймо разом Новий рік у Bavaria.", "eventNewYearTime": "Четвер, з 11:30 до останнього гостя", "eventNewYearMusic": "Усі музичні жанри. Обирай музику самостійно!"});
+Object.assign(copy.ru,{"eventNewYear": "Новогодняя вечеринка", "eventNewYearCopy": "Мы открыты для вас! Встречайте Новый год вместе с нами в Bavaria.", "eventNewYearTime": "Четверг, с 11:30 до последнего гостя", "eventNewYearMusic": "Все музыкальные жанры. Выбирай музыку сам!"});
+Object.assign(copy.tr,{"eventNewYear": "Yılbaşı kutlaması", "eventNewYearCopy": "Sizin için açığız! Yeni yılı Bavaria’da birlikte kutlayalım.", "eventNewYearTime": "Perşembe, 11:30’dan kapanışa kadar", "eventNewYearMusic": "Tüm müzik türleri. Müziğini kendin seç!"});
+Object.assign(copy.sr,{"eventNewYear": "Doček Nove godine", "eventNewYearCopy": "Otvoreni smo za vas! Proslavimo Novu godinu zajedno u Bavaria.", "eventNewYearTime": "Četvrtak, od 11:30 do zatvaranja", "eventNewYearMusic": "Svi muzički žanrovi. Izaberi svoju muziku!"});
+Object.assign(copy.ar,{"eventNewYear": "احتفال ليلة رأس السنة", "eventNewYearCopy": "نحن مفتوحون لكم! لنحتفل معًا بالعام الجديد في Bavaria.", "eventNewYearTime": "الخميس، من الساعة 11:30 حتى وقت الإغلاق", "eventNewYearMusic": "جميع الأنواع الموسيقية. اختر موسيقاك بنفسك!"});
+Object.assign(copy.ku,{"eventNewYear": "Pîrozbahiya sersalê", "eventNewYearCopy": "Em ji bo we vekirî ne! Werin sersalê bi hev re li Bavaria pîroz bikin.", "eventNewYearTime": "Pêncşem, ji 11:30 heta girtinê", "eventNewYearMusic": "Hemû cureyên muzîkê. Muzîka xwe bi xwe hilbijêre!"});
 for(const code of supportedLanguages){for(const [key,value] of Object.entries(copy.en)){if(!(key in copy[code]))copy[code][key]=value;}}
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 let galleryMotion=null;
@@ -410,7 +418,7 @@ function instagramCard(post) {
   const header = document.createElement('div');
   header.className = 'instagram-post-header';
   const handle = document.createElement('strong');
-  handle.textContent = '@' + instagramAccount;
+  handle.textContent = '@' + (post.username || instagramAccount);
   const date = document.createElement('time');
   const posted = new Date(post.timestamp);
   if (Number.isFinite(posted.getTime())) {
@@ -486,7 +494,8 @@ function renderInstagram(feed) {
     profile = $('#instagram-profile'), storiesBlock = $('#instagram-stories'),
     storiesRow = $('#instagram-stories-row');
   instagramPosts = (Array.isArray(feed.posts) ? feed.posts : [])
-    .filter(item => instagramImage(item) && safeUrl(item.permalink));
+    .filter(item => instagramImage(item) && safeUrl(item.permalink))
+    .sort((a,b) => (Date.parse(b.timestamp) || 0) - (Date.parse(a.timestamp) || 0));
   const stories = (Array.isArray(feed.stories) ? feed.stories : [])
     .filter(item => instagramImage(item));
   instagramStories = stories;
@@ -494,7 +503,7 @@ function renderInstagram(feed) {
   grid.classList.remove('is-loading');
   grid.setAttribute('aria-busy', 'false');
 
-  if (!feed.ok || !instagramPosts.length) {
+  if (!feed.ok || (!instagramPosts.length && !stories.length)) {
     grid.hidden = true;
     fallback.hidden = false;
     profile.hidden = true;
@@ -503,7 +512,7 @@ function renderInstagram(feed) {
     return;
   }
   fallback.hidden = true;
-  grid.hidden = false;
+  grid.hidden = !instagramPosts.length;
   instagramAccount = String(feed.profile?.username || 'bavaria_cocktail_lounge');
   profile.replaceChildren();
   const avatar = document.createElement('span');
@@ -572,9 +581,13 @@ function renderInstagram(feed) {
   appendInstagramPosts(0);
 }
 
+let instagramRefreshing = false;
+let instagramFeedSignature = null;
 async function refreshInstagram(){
+ if(instagramRefreshing || document.hidden || instagramStoryDialog?.open || !window.BavariaConsent?.has('externalMedia')) return;
  if(location.protocol==='file:')return renderInstagram({ok:false,posts:[],stories:[]});
- try{const response=await fetch(instagramEndpoint,{credentials:'omit',signal:AbortSignal.timeout(15000)});if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw new Error('Instagram feed HTTP '+response.status);const payload=await response.json();renderInstagram(payload);}catch(error){console.warn('Instagram feed not available:',error.message);renderInstagram({ok:false,posts:[],stories:[]});}
+ instagramRefreshing=true;
+ try{const response=await fetch(instagramEndpoint,{credentials:'omit',signal:AbortSignal.timeout(15000)});if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))throw new Error('Instagram feed HTTP '+response.status);const payload=await response.json();if(!payload.ok)throw new Error('Instagram feed unavailable');const signature=JSON.stringify([payload.posts,payload.stories,payload.profile?.username]);if(!instagramStoryDialog?.open && window.BavariaConsent?.has('externalMedia') && signature!==instagramFeedSignature){renderInstagram(payload);instagramFeedSignature=signature;}}catch(error){console.warn('Instagram feed not available:',error.message);instagramFeedSignature=null;renderInstagram({ok:false,posts:[],stories:[]});}finally{instagramRefreshing=false;}
 }
 function renderGallery(){
  const track=$('#gallery-track'),progress=galleryMotion?.getProgress()||0;
@@ -629,13 +642,17 @@ applyLanguage(language);
 function startOptionalMedia(){refreshInstagram();refreshSocial();}
 function stopOptionalMedia(){
  const grid=$('#instagram-grid'),fallback=$('#instagram-fallback');
- closeInstagramStory();instagramStories=[];
+ closeInstagramStory();instagramStories=[];instagramFeedSignature=null;
  $('#instagram-profile').hidden=true;$('#instagram-stories').hidden=true;grid.replaceChildren();grid.hidden=true;grid.classList.remove('is-loading');grid.setAttribute('aria-busy','false');fallback.hidden=false;
  if(liveFeed){activeGallery=gallery;liveFeed=false;renderGallery();}
 }
 if(window.BavariaConsent?.has('externalMedia'))startOptionalMedia();
 window.addEventListener('bavaria:consent',event=>{if(event.detail?.externalMedia)startOptionalMedia();else stopOptionalMedia();});
-setInterval(()=>{if(window.BavariaConsent?.has('externalMedia'))startOptionalMedia();},300000);
+setInterval(()=>{if(window.BavariaConsent?.has('externalMedia'))startOptionalMedia();},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && window.BavariaConsent?.has('externalMedia'))startOptionalMedia();});
+function expireEvents(){ $$('[data-event-expires]').forEach(event=>{event.hidden=Date.now()>=Date.parse(event.dataset.eventExpires);}); }
+expireEvents();
+setInterval(expireEvents,60000);
 
 // Progressive enhancement: content stays visible if observer support is missing.
 if('IntersectionObserver' in window&&!reduced.matches){
@@ -645,6 +662,7 @@ if('IntersectionObserver' in window&&!reduced.matches){
 }
 
 $$('a[href="#top"]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,left:0,behavior:reduced.matches?'instant':'smooth'});}));
+
 
 
 

@@ -125,3 +125,59 @@ test('falls back to basic posts when Instagram denies engagement fields', async 
     else process.env.INSTAGRAM_USER_ID = userBefore;
   }
 });
+
+
+test('merges owned and collaborative posts newest first without duplicates', async () => {
+  const fetchBefore = globalThis.fetch;
+  const tokenBefore = process.env.INSTAGRAM_ACCESS_TOKEN;
+  const idBefore = process.env.INSTAGRAM_USER_ID;
+  process.env.INSTAGRAM_ACCESS_TOKEN = 'test-secret';
+  process.env.INSTAGRAM_USER_ID = '123';
+  const post = (id, timestamp) => ({ id, timestamp, media_type: 'VIDEO', permalink: 'https://www.instagram.com/reel/' + id, thumbnail_url: 'https://cdn.test/' + id + '.jpg' });
+  globalThis.fetch = async (url) => {
+    const path = new URL(url).pathname;
+    const payload = path.endsWith('/collaborative_media')
+      ? { data: [post('new-reel', '2026-12-27T12:00:00Z'), post('same', '2025-01-01T12:00:00Z')] }
+      : path.endsWith('/media')
+        ? { data: [post('same', '2025-01-01T12:00:00Z'), post('owned-new', '2026-12-28T12:00:00Z')] }
+        : path.endsWith('/stories') ? { data: [] } : { username: 'bavaria_cocktail_lounge' };
+    return new Response(JSON.stringify(payload), { status: 200 });
+  };
+  try {
+    const result = await handler({ httpMethod: 'GET' });
+    const data = JSON.parse(result.body);
+    assert.deepEqual(data.posts.map(p => p.id), ['owned-new', 'new-reel', 'same']);
+    assert.equal(data.collaborativeMediaAvailable, true);
+    assert.match(result.headers['Cache-Control'], /s-maxage=60/);
+  } finally {
+    globalThis.fetch = fetchBefore;
+    if (tokenBefore === undefined) delete process.env.INSTAGRAM_ACCESS_TOKEN; else process.env.INSTAGRAM_ACCESS_TOKEN = tokenBefore;
+    if (idBefore === undefined) delete process.env.INSTAGRAM_USER_ID; else process.env.INSTAGRAM_USER_ID = idBefore;
+  }
+});
+
+test('keeps owned posts when collaboration access is denied', async () => {
+  const fetchBefore = globalThis.fetch;
+  const tokenBefore = process.env.INSTAGRAM_ACCESS_TOKEN;
+  const idBefore = process.env.INSTAGRAM_USER_ID;
+  process.env.INSTAGRAM_ACCESS_TOKEN = 'test-secret';
+  process.env.INSTAGRAM_USER_ID = '123';
+  globalThis.fetch = async (url) => {
+    const path = new URL(url).pathname;
+    if (path.endsWith('/collaborative_media')) return new Response(JSON.stringify({ error: { code: 100 } }), { status: 400 });
+    const payload = path.endsWith('/media') ? { data: [{ id: 'owned' }] }
+      : path.endsWith('/stories') ? { data: [] } : { username: 'bavaria_cocktail_lounge' };
+    return new Response(JSON.stringify(payload), { status: 200 });
+  };
+  try {
+    const result = await handler({ httpMethod: 'GET' });
+    const data = JSON.parse(result.body);
+    assert.equal(result.statusCode, 200);
+    assert.equal(data.collaborativeMediaAvailable, false);
+    assert.deepEqual(data.posts.map(p => p.id), ['owned']);
+  } finally {
+    globalThis.fetch = fetchBefore;
+    if (tokenBefore === undefined) delete process.env.INSTAGRAM_ACCESS_TOKEN; else process.env.INSTAGRAM_ACCESS_TOKEN = tokenBefore;
+    if (idBefore === undefined) delete process.env.INSTAGRAM_USER_ID; else process.env.INSTAGRAM_USER_ID = idBefore;
+  }
+});

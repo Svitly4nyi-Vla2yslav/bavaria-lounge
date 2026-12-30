@@ -113,3 +113,14 @@ test('every static asset referenced by the source HTML exists', () => {
     assert.ok(existsSync(resolve(root, path)), `${path} is referenced but missing`);
   }
 });
+
+
+test('Silvester announcement directly follows the Instagram section in both homepages', () => {
+  for (const html of [source, generated]) {
+    assert.match(html, /id="instagram"[\s\S]*?<\/section>\s*<section[^>]*id="events"/);
+    assert.match(html, /silvester-2026\.webp/);
+    assert.match(html, /2026-12-31T11:30:00\+01:00/);
+    assert.match(html, /data-event-expires="2027-01-02T00:00:00\+01:00"/);
+  }
+  assert.ok(existsSync(resolve(root, 'assets/events/silvester-2026.webp')));
+});

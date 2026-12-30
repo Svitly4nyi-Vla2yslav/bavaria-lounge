@@ -48,12 +48,16 @@ export async function handler(event) {
   fallbackPostsUrl.searchParams.set('fields', mediaFields);
   postsUrl.searchParams.set('limit', '12');
   fallbackPostsUrl.searchParams.set('limit', '12');
+  // /media contains owned publications; accepted co-authored publications have their own edge.
+  const collabUrl = new URL(`${base}/${userId}/collaborative_media`);
+  collabUrl.searchParams.set('fields', `${mediaFields},username`);
+  collabUrl.searchParams.set('limit', '12');
   const storiesUrl = new URL(`${base}/${userId}/stories`);
   storiesUrl.searchParams.set('fields', 'id,media_type,media_url,thumbnail_url,timestamp');
   storiesUrl.searchParams.set('limit', '12');
 
   try {
-    const [profile, posts, stories] = await Promise.all([
+    const [profile, posts, stories, collabs] = await Promise.all([
       instagramRequest(profileUrl, token).catch((error) => {
         if (error.status !== 400) throw error;
         console.warn('Instagram profile picture field unavailable; falling back to profile basics');
@@ -68,16 +72,32 @@ export async function handler(event) {
         console.warn('Instagram stories request failed:', error.message);
         return { data: [], unavailable: true };
       }),
+      instagramRequest(collabUrl, token).catch(async (error) => {
+        if (error.status !== 400) throw error;
+        // Some account/app configurations expose only basic collaboration fields.
+        collabUrl.searchParams.set('fields', 'id,caption,media_type,media_url,permalink,thumbnail_url,timestamp');
+        return instagramRequest(collabUrl, token);
+      }).catch(() => {
+        console.warn('Instagram collaborative_media unavailable; check Meta app permissions');
+        return { data: [], unavailable: true };
+      }),
     ]);
+    const owned = Array.isArray(posts.data) ? posts.data : [];
+    const collaborative = Array.isArray(collabs.data) ? collabs.data : [];
+    const latestPosts = [...new Map([...collaborative, ...owned].map(post => [post.id, post])).values()]
+      .sort((a, b) => (Date.parse(b.timestamp) || 0) - (Date.parse(a.timestamp) || 0))
+      .slice(0, 12);
     return respond(200, {
       ok: true, configured: true, profile,
-      posts: Array.isArray(posts.data) ? posts.data : [],
+      posts: latestPosts,
+      collaborativeMediaAvailable: Array.isArray(collabs.data) && collabs.unavailable !== true,
       stories: Array.isArray(stories.data) ? stories.data : [],
       storiesAvailable: stories.unavailable !== true,
       fetchedAt: new Date().toISOString(),
-    }, 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+    }, 'public, max-age=0, s-maxage=60, must-revalidate');
   } catch (error) {
     console.error('Instagram feed request failed:', error.message);
     return respond(502, { ok: false, configured: true, posts: [], stories: [] });
   }
 }
+

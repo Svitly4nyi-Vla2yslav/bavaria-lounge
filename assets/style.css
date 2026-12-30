@@ -538,3 +538,15 @@ body.is-arabic .section-label{direction:rtl;justify-content:flex-start}body.is-a
   grid-column: 1 / -1;
   flex: 0 0 100%;
 }
+
+
+/* Silvester: keep the complete poster visible, with accessible event details beside it. */
+.events-grid-current:has(.event-silvester:not([hidden])){grid-template-columns:minmax(0,1fr)}
+.event-silvester{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);min-height:0}
+.event-silvester[hidden]{display:none}
+.event-silvester .event-feature-media{min-height:0;aspect-ratio:1122/1402}
+.event-silvester .event-feature-copy h3{line-height:1.08;font-size:clamp(34px,4vw,60px)}
+.event-silvester .event-facts li{display:block}
+.event-silvester .event-facts{margin-block:24px}
+.events-grid-current .event-side-grid{grid-template-columns:minmax(0,560px);justify-content:center}
+@media(max-width:720px){.event-silvester{grid-template-columns:1fr}.event-silvester .event-feature-media{aspect-ratio:1122/1402}.event-silvester .event-feature-copy{padding:28px 24px}.event-silvester .event-kicker{display:block}}

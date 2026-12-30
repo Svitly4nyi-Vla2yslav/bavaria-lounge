@@ -15,7 +15,9 @@ for (let attempt = 1; attempt <= 12; attempt++) {
       const posts = Array.isArray(payload.posts) ? payload.posts.length : 0;
       const stories = Array.isArray(payload.stories) ? payload.stories.length : 0;
       console.log('Attempt', attempt, 'status', response.status, 'ok', payload.ok === true,
-        'configured', payload.configured === true, 'posts', posts, 'stories', stories);
+        'configured', payload.configured === true, 'posts', posts, 'stories', stories,
+        'collabsAvailable', payload.collaborativeMediaAvailable, 'latestPost', payload.posts?.[0]?.timestamp ?? 'none',
+        'fetchedAt', payload.fetchedAt ?? 'none');
       if (response.ok && payload.ok === true && posts > 0) {
         verified = true;
         break;
@@ -55,3 +57,4 @@ if (!verifiedAvatar) {
   console.error('Instagram profile picture not served from Meta; the site will show the Bavaria crest fallback.');
   process.exitCode = 1;
 }
+
